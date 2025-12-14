@@ -1,0 +1,57 @@
+<div class="card">
+  <h2>Your Cart</h2>
+
+  <div *ngIf="!items.length">
+    Your cart is empty.
+  </div>
+
+  <div *ngIf="items.length">
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Qty</th>
+          <th>Subtotal</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of items">
+          <td><img [src]="item.product.image" [alt]="item.product.title" class="cart-item-image"></td>
+          <td>{{ item.product.title }}</td>
+          <td>{{ item.product.price | currency }}</td>
+          <td>
+            <div class="qty-cart">
+              <button class="secondary" (click)="dec(item)">-</button>
+
+              <input
+                type="number"
+                min="1"
+                [value]="item.quantity"
+                (input)="updateQty(item, $any($event.target).value)"
+
+              
+              />
+
+              <button class="secondary" (click)="inc(item)">+</button>
+            </div>
+          </td>
+
+          <td>{{ item.product.price * item.quantity | currency }}</td>
+          <td>
+            <button class="secondary" (click)="remove(item)">Remove</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="cart-summary">
+      <div>Total: {{ total | currency }}</div>
+      <a routerLink="/checkout">
+        <button class="primary">Proceed to Checkout</button>
+      </a>
+      <button class="secondary" (click)="clear()">Clear Cart</button>
+    </div>
+  </div>
+</div>

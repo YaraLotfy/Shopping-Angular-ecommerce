@@ -1,0 +1,37 @@
+<nav class="navbar">
+ <div class="navbar__left">
+  <span class="navbar__brand" (click)="goHome()">E-Shop</span>
+
+  <div class="navbar__menu">
+    <a routerLink="/products" [queryParams]="{ cat: 'all' }">All</a>
+    <a routerLink="/products" [queryParams]="{ cat: 'women' }">Women</a>
+    <a routerLink="/products" [queryParams]="{ cat: 'men' }">Men</a>
+    <a routerLink="/products" [queryParams]="{ cat: 'accessories' }">Accessories</a>
+    <a routerLink="/products" [queryParams]="{ cat: 'electronics' }">Electronics</a>
+    
+  </div>
+</div>
+
+
+
+
+  
+  <div class="navbar__right">
+    
+
+        <button class="secondary cart-btn" (click)="goToCart()">
+      🛒 Cart ({{ cartCount }})
+    </button>
+
+
+    <ng-container *ngIf="isLoggedIn; else loggedOut">
+      <span class="navbar__user">Hi, {{ userName || 'User' }}</span>
+      <button class="secondary" (click)="logout()">Logout</button>
+    </ng-container>
+
+    <ng-template #loggedOut>
+      <a routerLink="/login" class="navbar__link">Login</a>
+      <a routerLink="/register" class="navbar__link">Register</a>
+    </ng-template>
+  </div>
+</nav>

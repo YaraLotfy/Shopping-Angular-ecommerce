@@ -1,0 +1,139 @@
+.navbar__left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* menu container */
+.navbar__menu {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* menu links */
+.navbar__menu a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.navbar {
+  flex-wrap: wrap;
+}
+
+.navbar__left {
+  min-width: 420px;
+}
+
+.navbar__menu a:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+.navbar__menu a.active {
+  background: #fff;
+  color: #1976d2;
+  font-weight: 600;
+}
+.navbar__right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.navbar__cart {
+  position: relative;
+  cursor: pointer;
+}
+.navbar__cart-count {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background: #e53935;
+  color: #fff;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.navbar__logout-btn {
+  background-color: #e53935;
+  color: #fff;
+  border: none;
+  padding: 0.4rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.navbar__logout-btn:hover {
+  background-color: #c62828;
+}
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .navbar__menu {
+    gap: 0.5rem;
+  }
+  .navbar__menu a {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.6rem;
+  }
+} 
+/* Cart Component Styles */
+.cart-item {
+  display: flex;
+  gap: 1rem;
+}
+.cart-item img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+.cart-item-info {
+  flex-grow: 1;
+}
+.cart-item-info h3 {
+  margin: 0 0 0.5rem 0;
+}
+.cart-item-info .price {
+  font-weight: 600;
+}
+.cart-item-info .subtotal {
+  font-weight: 500;
+  margin-top: 0.5rem;
+}
+.cart-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+.cart-actions .total {
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+.checkout-btn {
+  background-color: #1976d2;
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.checkout-btn:hover {
+  background-color: #1565c0;
+} 
+.cart-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.cart-btn .cart-count {
+  background-color: #e53935;
+  color: #fff;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}

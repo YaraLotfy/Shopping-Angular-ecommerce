@@ -1,0 +1,35 @@
+<div class="card" *ngIf="!loading && product">
+
+  <div class="details-grid">
+    <img [src]="product.image" [alt]="product.title">
+
+    <div class="info">
+      <h2>{{ product.title }}</h2>
+      <p class="category">{{ product.category }}</p>
+      <p class="price">{{ product.price | currency }}</p>
+
+      <p class="description">{{ product.description }}</p>
+        <div class="qty-row">
+    <button type="button" class="secondary" (click)="decreaseQty()">-</button>
+
+    <input
+        class="qty-input"
+        type="number"
+        min="1"
+        [(ngModel)]="quantity"
+    />
+
+    <button type="button" class="secondary" (click)="increaseQty()">+</button>
+    </div>
+
+
+      <button class="primary" (click)="addToCart()">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<div *ngIf="loading">Loading product...</div>
+<div *ngIf="error">{{ error }}</div>

@@ -1,0 +1,51 @@
+
+<div class="card auth-card">
+  <h2>Register</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+
+    <div class="form-field">
+      <label>Name</label>
+      <input formControlName="name">
+    </div>
+
+    <div class="form-field">
+      <label>Email</label>
+      <input type="email" formControlName="email">
+      <small class="error" *ngIf="form.controls.email.touched && form.controls.email.invalid">
+        Enter a valid email
+      </small>
+    </div>
+
+        <div class="form-field password-field">
+      <label>Password</label>
+
+      <div class="password-wrapper">
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="password"
+        />
+
+        <span class="eye" (click)="togglePassword()">
+          {{ showPassword ? '🙈' : '👁️' }}
+        </span>
+      </div>
+
+      <small class="error"
+        *ngIf="form.controls.password.touched && form.controls.password.invalid">
+        Min 8 chars, uppercase, lowercase, number
+      </small>
+    </div>
+
+
+    <div class="form-field">
+      <label>Confirm Password</label>
+      <input type="password" formControlName="confirmPassword">
+      <small class="error" *ngIf="form.errors?.mismatch && form.controls.confirmPassword.touched">
+        Passwords do not match
+      </small>
+    </div>
+
+    <button class="primary" type="submit">Create Account</button>
+  </form>
+</div>
